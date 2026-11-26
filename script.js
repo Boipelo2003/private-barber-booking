@@ -638,8 +638,15 @@ function generateId() {
   return 'PB' + Array.from(bytes, b => chars[b % 32]).join('');
 }
 
-function getServiceLabel(svc) { return svc === 'dye' ? 'Haircut with Dye' : 'Haircut without Dye'; }
-function getServicePrice(svc) { return svc === 'dye' ? 100 : 80; }
+// All services in one place — to add or re-price a service, change it here (and in the database rules).
+const SERVICES = {
+  dye:        { label: 'Haircut with Dye',         price: 100 },
+  nodye:      { label: 'Haircut without Dye',      price: 80  },
+  blondshort: { label: 'Blond + Cut (Short Hair)', price: 200 },
+  blondlong:  { label: 'Blond + Cut (Long Hair)',  price: 250 }
+};
+function getServiceLabel(svc) { return (SERVICES[svc] || SERVICES.nodye).label; }
+function getServicePrice(svc) { return (SERVICES[svc] || SERVICES.nodye).price; }
 
 // ✅ Normalizes any date string to "Mon Jun 02 2026" format (zero-padded day)
 // Ensures Safari/Chrome/Android all produce identical keys for Firebase lookups

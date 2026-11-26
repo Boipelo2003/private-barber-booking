@@ -642,8 +642,8 @@ function generateId() {
 const SERVICES = {
   dye:        { label: 'Haircut with Dye',         price: 100 },
   nodye:      { label: 'Haircut without Dye',      price: 80  },
-  blondshort: { label: 'Blond + Cut (Short Hair)', price: 200 },
-  blondlong:  { label: 'Blond + Cut (Long Hair)',  price: 250 }
+  blondshort: { label: 'Blonde + Cut (Short Hair)', price: 200 },
+  blondlong:  { label: 'Blonde + Cut (Long Hair)',  price: 250 }
 };
 function getServiceLabel(svc) { return (SERVICES[svc] || SERVICES.nodye).label; }
 function getServicePrice(svc) { return (SERVICES[svc] || SERVICES.nodye).price; }
